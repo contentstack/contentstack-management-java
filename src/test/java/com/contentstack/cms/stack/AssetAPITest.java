@@ -329,11 +329,15 @@ class AssetAPITest {
         String body = response.body().string();
         Assertions.assertTrue(body.contains("_asset_scan_status"),
                 "Upload response should include _asset_scan_status when param is set");
-        Assertions.assertTrue(body.contains("pending"),
-                "Newly uploaded asset scan status should be pending");
         JSONParser parser = new JSONParser();
         JSONObject json = (JSONObject) parser.parse(body);
         JSONObject assetObj = (JSONObject) json.get("asset");
+        // The scan can finish before the upload response is built (seen on GCP-NA and AWS-EU),
+        // so "pending" is a race. Any valid status proves the field is returned.
+        Object scanStatus = assetObj == null ? null : assetObj.get("_asset_scan_status");
+        Assertions.assertTrue(
+                java.util.Arrays.asList("pending", "clean", "not_scanned", "quarantined").contains(scanStatus),
+                "Uploaded asset scan status must be one of pending, clean, not_scanned, quarantined but was: " + scanStatus);
         if (assetObj != null) {
             uploadedAssetUid = (String) assetObj.get("uid");
         }
