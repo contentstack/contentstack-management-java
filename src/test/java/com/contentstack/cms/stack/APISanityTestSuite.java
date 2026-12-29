@@ -1,12 +1,10 @@
 package com.contentstack.cms.stack;
  import com.contentstack.cms.organization.OrgApiTests;
- import org.junit.platform.runner.JUnitPlatform;
+ import org.junit.platform.suite.api.Suite;
  import org.junit.platform.suite.api.SelectClasses;
- import org.junit.runner.RunWith;
+ 
 
-
- @SuppressWarnings("deprecation")
- @RunWith(JUnitPlatform.class)
+  @Suite
  @SelectClasses({
          EndpointAPITest.class,
         TaxonomyAPITest.class,

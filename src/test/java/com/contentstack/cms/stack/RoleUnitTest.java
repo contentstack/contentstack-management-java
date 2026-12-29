@@ -15,6 +15,8 @@ import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.*;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 
 @Tag("unit")
@@ -133,7 +135,7 @@ class RoleUnitTest {
     @Order(1)
     void allRoleHeaders() {
         roles.addHeader("Content-Type", "application/json");
-        Assertions.assertEquals(1, roles.headers.size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), roles.headers.keySet());
     }
 
     @Test
@@ -162,7 +164,7 @@ class RoleUnitTest {
     @Order(5)
     void rolesQueryParams() {
         Request request = roles.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("roles", request.url().pathSegments().get(1));
@@ -175,7 +177,7 @@ class RoleUnitTest {
         roles.addParam("include_rules", true);
         roles.addParam("include_permissions", true);
         Request request = roles.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("roles", request.url().pathSegments().get(1));
@@ -185,7 +187,7 @@ class RoleUnitTest {
     @Order(7)
     void singleRole() {
         Request request = roles.fetch().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("roles", request.url().pathSegments().get(1));
@@ -199,7 +201,7 @@ class RoleUnitTest {
         Call<ResponseBody> responseBody = roles.create(body);
         Response<ResponseBody> resp = responseBody.execute();
         System.out.println(resp.toString());
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("roles", request.url().pathSegments().get(1));
@@ -221,7 +223,7 @@ class RoleUnitTest {
     @Order(10)
     void updateRole() {
         Request request = roles.update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("roles", request.url().pathSegments().get(1));
@@ -231,7 +233,7 @@ class RoleUnitTest {
     @Order(11)
     void deleteRole() {
         Request request = roles.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("roles", request.url().pathSegments().get(1));

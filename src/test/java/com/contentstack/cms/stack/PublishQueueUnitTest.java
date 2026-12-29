@@ -6,6 +6,8 @@ import com.contentstack.cms.core.Util;
 import okhttp3.Request;
 import org.junit.jupiter.api.*;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 
 @Tag("unit")
@@ -32,7 +34,7 @@ class PublishQueueUnitTest {
     @Order(1)
     void publishQueueHeaders() {
         publishQueue.addHeader("Content-Type", "application/json");
-        Assertions.assertEquals(1, publishQueue.headers.size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), publishQueue.headers.keySet());
     }
 
     @Test
@@ -58,7 +60,7 @@ class PublishQueueUnitTest {
     @Order(5)
     void publishQueueFetchAll() {
         Request request = publishQueue.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("publish-queue", request.url().pathSegments().get(1));
@@ -69,7 +71,7 @@ class PublishQueueUnitTest {
     @Order(6)
     void publishQueueFetchByWorkflowId() {
         Request request = publishQueue.fetchActivity().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("publish-queue", request.url().pathSegments().get(1));
@@ -80,7 +82,7 @@ class PublishQueueUnitTest {
     @Order(7)
     void publishQueueCancelScheduledAction() {
         Request request = publishQueue.cancelScheduledAction().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("publish-queue", request.url().pathSegments().get(1));

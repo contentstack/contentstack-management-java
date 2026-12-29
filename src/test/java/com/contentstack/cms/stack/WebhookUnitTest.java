@@ -13,6 +13,8 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -78,7 +80,7 @@ class WebhookUnitTest {
     @Order(1)
     void webhookHeaders() {
         webhook.addHeader("Content-Type", "application/json");
-        Assertions.assertEquals(1, webhook.headers.size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), webhook.headers.keySet());
     }
 
     @Test
@@ -111,7 +113,7 @@ class WebhookUnitTest {
         webhook.addParam("include_rules", true);
         webhook.addParam("include_permissions", true);
         Request request = webhook.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -127,7 +129,7 @@ class WebhookUnitTest {
         webhook.removeParam("include_permissions");
         assert _webhook_uid != null;
         Request request = webhook.fetch().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -140,7 +142,7 @@ class WebhookUnitTest {
     @Order(7)
     void createWebhook() {
         Request request = webhook.create(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -154,7 +156,7 @@ class WebhookUnitTest {
     void updateWebhook() {
         assert _webhook_uid != null;
         Request request = webhook.update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -168,7 +170,7 @@ class WebhookUnitTest {
     void deleteWebhook() {
         assert _webhook_uid != null;
         Request request = webhook.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -182,7 +184,7 @@ class WebhookUnitTest {
     void exportWebhook() {
         assert _webhook_uid != null;
         Request request = webhook.export().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -237,7 +239,7 @@ class WebhookUnitTest {
     @Test
     void importExistingWebhook() {
         Request request = webhook.importExisting().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -247,7 +249,7 @@ class WebhookUnitTest {
     @Test
     void getExecutionWebhook() {
         Request request = webhook.getExecutions().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -259,7 +261,7 @@ class WebhookUnitTest {
     @Test
     void retryLogWebhook() {
         Request request = webhook.retry(_webhook_uid).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));
@@ -271,7 +273,7 @@ class WebhookUnitTest {
     @Test
     void getExecutionLogWebhook() {
         Request request = webhook.getExecutionLog(_webhook_uid).request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("webhooks", request.url().pathSegments().get(1));

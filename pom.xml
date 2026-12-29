@@ -80,6 +80,9 @@
     </distributionManagement> -->
 
     <properties>
+        <!-- Same as before for releases; the pull request check sets these to false -->
+        <maven.test.failure.ignore>true</maven.test.failure.ignore>
+        <skipTests>true</skipTests>
         <sdk.version>1.0.0</sdk.version>
         <maven.compiler.target>1.8</maven.compiler.target>
         <maven.compiler.source>1.8</maven.compiler.source>
@@ -201,12 +204,6 @@
         </dependency>
          <dependency>
              <groupId>org.junit.platform</groupId>
-             <artifactId>junit-platform-runner</artifactId>
-             <version>1.11.4</version>
-             <scope>test</scope>
-         </dependency>
-         <dependency>
-             <groupId>org.junit.platform</groupId>
              <artifactId>junit-platform-suite</artifactId>
              <version>1.11.4</version>
              <scope>test</scope>
@@ -245,17 +242,15 @@
                 <version>3.0.0-M5</version>
                 <configuration>
                      <includes>
-                         <!-- Run all test files following Maven naming conventions -->
-                         <include>**/Test*.java</include>
-                         <include>**/*Test.java</include>
-                         <include>**/*Tests.java</include>
-                         <include>**/*TestCase.java</include>
+                         <!-- What a plain "mvn test" runs, as before: the two suites and the OAuth tests. The pull request check picks its own tests with -Dtest -->
                          <include>**/*TestSuite.java</include>
+                         <include>**/OAuthTest.java</include>
+                         <include>**/OAuthInterceptorTest.java</include>
                      </includes>
                      <reportsDirectory>${project.build.directory}/surefire-reports</reportsDirectory>
                     <!-- Skip during default lifecycle (e.g. publish); run tests locally with: mvn test -DskipTests=false -->
-                    <skipTests>true</skipTests>
-                    <testFailureIgnore>true</testFailureIgnore>
+                    <skipTests>${skipTests}</skipTests>
+                    <testFailureIgnore>${maven.test.failure.ignore}</testFailureIgnore>
                 </configuration>
             </plugin>
 

@@ -6,6 +6,8 @@ import com.contentstack.cms.core.Util;
 import okhttp3.Request;
 import org.junit.jupiter.api.*;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 
 @Tag("unit")
@@ -36,7 +38,7 @@ class AuditLogUnitTest {
     @Order(1)
     void workflowHeaders() {
         auditLog.addHeader("Content-Type", "application/json");
-        Assertions.assertEquals(1, auditLog.headers.size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), auditLog.headers.keySet());
     }
 
     @Test
@@ -65,7 +67,7 @@ class AuditLogUnitTest {
     @Order(5)
     void workflowFetchAll() {
         Request request = auditLog.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("audit-logs", request.url().pathSegments().get(1));

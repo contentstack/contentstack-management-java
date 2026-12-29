@@ -32,6 +32,7 @@ class EntryFieldUnitTests {
     protected static String MANAGEMENT_TOKEN = TestClient.MANAGEMENT_TOKEN;
     protected static String contentType = "product";
     static Entry entryInstance;
+    static Stack stack;
     JSONObject deleteRequestBody = deleteRequestBody();
     JSONObject _verRequestBody = versionNameRequestBody();
 
@@ -41,7 +42,7 @@ class EntryFieldUnitTests {
         HashMap<String, Object> headers = new HashMap<>();
         headers.put("authorization", MANAGEMENT_TOKEN);
         headers.put("api_key", API_KEY);
-        Stack stack = new Contentstack.Builder().setAuthtoken(AUTHTOKEN).build().stack(headers);
+        stack = new Contentstack.Builder().setAuthtoken(AUTHTOKEN).build().stack(headers);
         entryInstance = stack.contentType(contentType).entry(_uid);
     }
 
@@ -104,13 +105,16 @@ class EntryFieldUnitTests {
     }
     @Test 
     void testIncludeReferenceSingleReference(){
+        entryInstance.clearParams(); // the object is shared, and keeps the parameters of earlier tests
         Request request = entryInstance.includeReference("reference").request();
         Assertions.assertEquals("include[]=reference", request.url().query());
     }
     @Test
     void testIncludeReferenceMultipleReferences() {
+        // a new object: the numbers in the query keep counting for as long as an object lives
+        Entry fresh = stack.contentType(contentType).entry(_uid);
         String[] array = {"reference","navigation_menu.page_reference"};
-        Request req = entryInstance.includeReference(array).request();
+        Request req = fresh.includeReference(array).request();
         Assertions.assertEquals("include[]1=reference&include[]2=navigation_menu.page_reference", req.url().query());
     }
 
@@ -626,6 +630,7 @@ class EntryFieldUnitTests {
 
     @Test
     void testPublish() {
+        entryInstance.clearParams(); // the object is shared, and keeps the parameters of earlier tests
         JSONObject requestBody = new JSONObject();
         JSONObject content = new JSONObject();
         content.put("environments", new ArrayList<String>().add("development"));
@@ -680,6 +685,7 @@ class EntryFieldUnitTests {
 
     @Test
     void testUnpublish() {
+        entryInstance.clearParams(); // the object is shared, and keeps the parameters of earlier tests
         // Request Body
         JSONObject requestBody = new JSONObject();
         JSONObject content = new JSONObject();

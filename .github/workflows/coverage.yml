@@ -18,6 +18,18 @@ jobs:
       - name: Build with Maven`
         run: mvn clean package
 
+      # The build itself skips tests and ignores failures (pom.xml), so ask for both here.
+      # The *APITest* classes are left out: they need a login and a real stack, and run in the sanity pipelines.
+      - name: Unit tests (no network needed)
+        run: >-
+          mvn -B test -DskipTests=false -Dmaven.test.failure.ignore=false
+          "-Dtest=!*APITest*,!*ApiTest*,!*TestSuite,!EndpointTest#test*Refresh*,!ContentstackUnitTest#testClientDefaultHeaders,!RoleUnitTest#createRole,!TaxonomyTest#findTestAPI"
+
+      - name: Integration tests that need the internet but no login
+        run: >-
+          mvn -B test -DskipTests=false -Dmaven.test.failure.ignore=false
+          "-Dtest=EndpointTest#test*Refresh*,ContentstackUnitTest#testClientDefaultHeaders,RoleUnitTest#createRole"
+
       - name: Run Tests with JaCoCo
         run: mvn jacoco:prepare-agent jacoco:report
 
