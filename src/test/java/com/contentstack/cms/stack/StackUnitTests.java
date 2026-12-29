@@ -37,7 +37,7 @@ class StackUnitTests {
             headers.put("api_key", apiKey);
             new Contentstack.Builder().build().stack(headers);
         } catch (Exception e) {
-            String STACK_EXCEPTION = "Please Login to access stack instance";
+            String STACK_EXCEPTION = "Login or configure OAuth to continue. stack";
             Assertions.assertEquals(STACK_EXCEPTION,
                     e.getLocalizedMessage());
         }

@@ -9,6 +9,7 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.*;
 
+import java.util.HashSet;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
@@ -120,7 +121,7 @@ class WorkflowUnitTest {
     @Order(1)
     void workflowHeaders() {
         workflow.addHeader("Content-Type", "application/json");
-        Assertions.assertEquals(1, workflow.headers.size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), workflow.headers.keySet());
     }
 
     @Test
@@ -150,7 +151,7 @@ class WorkflowUnitTest {
     void workflowFetchAll() {
         workflow.clearParams();
         Request request = workflow.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -161,7 +162,7 @@ class WorkflowUnitTest {
     @Order(6)
     void workflowFetchByWorkflowId() {
         Request request = workflow.fetch().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -172,7 +173,7 @@ class WorkflowUnitTest {
     @Order(7)
     void workflowCreate() {
         Request request = workflow.create(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -183,7 +184,7 @@ class WorkflowUnitTest {
     @Order(8)
     void workflowUpdate() {
         Request request = workflow.update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -194,7 +195,7 @@ class WorkflowUnitTest {
     @Order(9)
     void workflowDisable() {
         Request request = workflow.disable().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -205,7 +206,7 @@ class WorkflowUnitTest {
     @Order(10)
     void workflowEnable() {
         Request request = workflow.enable().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -216,7 +217,7 @@ class WorkflowUnitTest {
     @Order(11)
     void workflowDelete() {
         Request request = workflow.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -227,7 +228,7 @@ class WorkflowUnitTest {
     @Order(13)
     void workflowCreatePublishRule() {
         Request request = workflow.createPublishRule(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -238,7 +239,7 @@ class WorkflowUnitTest {
     @Order(14)
     void workflowUpdatePublishRule() {
         Request request = workflow.updatePublishRule("ruleUid", body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -249,7 +250,7 @@ class WorkflowUnitTest {
     @Order(15)
     void workflowDeletePublishRule() {
         Request request = workflow.deletePublishRule("ruleUid").request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -261,7 +262,7 @@ class WorkflowUnitTest {
     void workflowFetchPublishRules() {
         List<String> contentTypes = Arrays.asList("contentTypeUid1", "contentTypeUid2", "contentTypeUid3");
         Request request = workflow.fetchPublishRules(contentTypes).request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -274,7 +275,7 @@ class WorkflowUnitTest {
     @Order(17)
     void workflowFetchPublishRule() {
         Request request = workflow.fetchPublishRule("ruleUid").request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -287,7 +288,7 @@ class WorkflowUnitTest {
     @Order(17)
     void workflowFetchPublishRuleContentType() {
         Request request = workflow.fetchPublishRuleContentType("contentTypeUid").request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));
@@ -300,7 +301,7 @@ class WorkflowUnitTest {
     @Order(18)
     void workflowFetchTasks() {
         Request request = workflow.fetchTasks().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("workflows", request.url().pathSegments().get(1));

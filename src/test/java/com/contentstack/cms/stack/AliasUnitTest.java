@@ -9,6 +9,8 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 import org.junit.jupiter.api.*;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 
 @Tag("unit")
@@ -54,7 +56,7 @@ class AliasUnitTest {
     @Test
     void fetchBranch() {
         Request request = alias.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
@@ -68,7 +70,7 @@ class AliasUnitTest {
         alias.addParam("skip", 2);
         alias.addParam("include_count", false);
         Request request = alias.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
@@ -82,7 +84,7 @@ class AliasUnitTest {
         alias.addParam("include_rules", true);
         alias.addParam("include_permissions", true);
         Request request = alias.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
@@ -92,7 +94,7 @@ class AliasUnitTest {
     @Test
     void singleRole() {
         Request request = alias.fetch().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
@@ -104,7 +106,7 @@ class AliasUnitTest {
     @Test
     void updateRole() {
         Request request = alias.update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
@@ -116,7 +118,7 @@ class AliasUnitTest {
     @Test
     void deleteBranch() {
         Request request = alias.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
@@ -134,7 +136,7 @@ class AliasUnitTest {
         Alias aliases = stack.alias("alias_uid");
         aliases.removeParam("key");
         Request request = aliases.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
         Assertions.assertEquals("stacks", request.url().pathSegments().get(1));

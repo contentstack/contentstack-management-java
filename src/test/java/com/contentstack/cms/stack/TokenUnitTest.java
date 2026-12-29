@@ -12,6 +12,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 
 @Tag("unit")
@@ -91,108 +93,119 @@ class TokenUnitTest {
     @Test
     void allDeliveryTokens() {
         Request request = tokens.deliveryTokens().find().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
-        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(2));
         Assertions.assertEquals("v3", request.url().pathSegments().get(0));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void singleDeliveryToken() {
         Request request = tokens.deliveryTokens(_uid).fetch().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(2));
         Assertions.assertEquals("v3", request.url().pathSegments().get(0));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void createDeliveryToken() {
         Request request = tokens.deliveryTokens().create(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
-        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(2));
         Assertions.assertNotNull(request.body());
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void updateDeliveryToken() {
         Request request = tokens.deliveryTokens(_uid).update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(2));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void deleteDeliveryToken() {
         Request request = tokens.deliveryTokens(_uid).delete().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(2));
         Assertions.assertEquals("force=false", request.url().encodedQuery());    }
 
     @Test
     void deleteDeliveryTokenForcefully() {
         Request request = tokens.deliveryTokens(_uid).delete(true).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("delivery_tokens", request.url().pathSegments().get(2));
         Assertions.assertEquals("force=true", request.url().encodedQuery());    }
 
     @Test
     void allManagementToken() {
         Request request = tokens.managementToken().find().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertNull(request.body());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
-        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(2));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void singleManagementToken() {
         Request request = tokens.managementToken(_uid).fetch().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertNull(request.body());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(2));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void createManagementToken() {
         Request request = tokens.managementToken().create(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertNotNull(request.body());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
-        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(2));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void updateManagementToken() {
         Request request = tokens.managementToken(_uid).update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertNotNull(request.body());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(2));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test
     void deleteManagementToken() {
         Request request = tokens.managementToken(_uid).delete().request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertNull(request.body());
-        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
-        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(1));
+        Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(4, request.url().pathSegments().size());
+        Assertions.assertEquals("stacks", request.url().pathSegments().get(1));
+        Assertions.assertEquals("management_tokens", request.url().pathSegments().get(2));
         Assertions.assertNull(request.url().encodedQuery());    }
 
     @Test

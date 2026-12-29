@@ -10,9 +10,8 @@ import com.contentstack.cms.stack.GlobalFieldUnitTests;
 import com.contentstack.cms.stack.LocaleUnitTest;
 import com.contentstack.cms.stack.ReleaseUnitTest;
 import com.contentstack.cms.stack.TaxonomyTest;
-import org.junit.platform.runner.JUnitPlatform;
+import org.junit.platform.suite.api.Suite;
 import org.junit.platform.suite.api.SelectClasses;
-import org.junit.runner.RunWith;
 
 /**
  * Unit Test Suite for running all unit tests
@@ -22,8 +21,7 @@ import org.junit.runner.RunWith;
  * Many unit test classes in the project are package-private and 
  * cannot be referenced in this suite.
  */
-@SuppressWarnings("deprecation")
-@RunWith(JUnitPlatform.class)
+@Suite
 @SelectClasses({
         // Core tests
         AuthInterceptorTest.class,

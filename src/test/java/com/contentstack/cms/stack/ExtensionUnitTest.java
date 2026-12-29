@@ -15,6 +15,8 @@ import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -68,7 +70,7 @@ class ExtensionUnitTest {
         extension.addParam("query", "\"type\":\"field\"");
         extension.addParam("include_branch", false);
         Request request = extension.find().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
         Assertions.assertEquals("extensions", request.url().pathSegments().get(1));
@@ -81,7 +83,7 @@ class ExtensionUnitTest {
         extension.addParam("include_count", false);
         extension.addParam("include_branch", false);
         Request request = extension.fetch().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("extensions", request.url().pathSegments().get(1));
@@ -93,7 +95,7 @@ class ExtensionUnitTest {
         extension.addParam("include_count", false);
         extension.addParam("include_branch", false);
         Request request = extension.update(body).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("PUT", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("extensions", request.url().pathSegments().get(1));
@@ -103,7 +105,7 @@ class ExtensionUnitTest {
     @Test
     void extensionDelete() {
         Request request = extension.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("extensions", request.url().pathSegments().get(1));
@@ -114,7 +116,7 @@ class ExtensionUnitTest {
         extension.addParam("include_count", false);
         extension.addParam("include_branch", false);
         Request request = extension.fetch().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("GET", request.method());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());
         Assertions.assertEquals("extensions", request.url().pathSegments().get(1));
@@ -137,7 +139,7 @@ class ExtensionUnitTest {
         params.put("DYNAMIC_PARAM_NAME", someDataBody);
         extension.addParam("include_branch", false);
         Request request = extension.uploadCustomField(params).request();
-        Assertions.assertEquals(0, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization")), request.headers().names());
         Assertions.assertEquals("POST", request.method());
         Assertions.assertNotNull(request.body());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(2, request.url().pathSegments().size());
@@ -159,7 +161,7 @@ class ExtensionUnitTest {
     @Test
     void extensionDeleteAgain() {
         Request request = extension.delete().request();
-        Assertions.assertEquals(1, request.headers().names().size());
+        Assertions.assertEquals(new HashSet<>(Arrays.asList("api_key", "authorization", "Content-Type")), request.headers().names());
         Assertions.assertEquals("DELETE", request.method());
         Assertions.assertNull(request.body());
         Assertions.assertTrue(request.url().isHttps());        Assertions.assertEquals(3, request.url().pathSegments().size());

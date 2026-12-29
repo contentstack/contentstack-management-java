@@ -10,7 +10,7 @@ import java.util.concurrent.TimeUnit;
 
 public class TestClient {
 
-    final static Dotenv env = Dotenv.load();
+    final static Dotenv env = Dotenv.configure().ignoreIfMissing().load();
 
     public final static String ORGANIZATION_UID = (env.get("organizationUid") != null) ? env.get("organizationUid")
             : "orgId999999999";
